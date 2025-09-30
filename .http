@@ -1,0 +1,74 @@
+### ========================
+### Register Users
+### ========================
+
+# Register SuperAdmin
+POST http://localhost:8000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Super Admin",
+  "email": "superadmin@example.com",
+  "password": "12345678",
+  "role": "SUPERADMIN"
+}
+
+### ========================
+### Login Users
+### ========================
+
+# Login SuperAdmin
+POST http://localhost:8000/auth/login
+Content-Type: application/json
+
+{
+  "email": "superadmin@example.com",
+  "password": "supersecret"
+}
+
+### ========================
+### Protected Routes Testing
+### ========================
+
+# Get all users (SuperAdmin)
+GET http://localhost:8000/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJTVVBFUkFETUlOIiwiaWF0IjoxNzU5MjYxNDk2LCJleHAiOjE3NTkyNjUwOTZ9.5rLVosfF3dIadOKnNF2jydUQdY5Z7k8ahdjvDQyTtMw
+
+### ========================
+
+# Get all users (Admin)
+GET http://localhost:8000/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJTVVBFUkFETUlOIiwiaWF0IjoxNzU5MjU4MjM2LCJleHAiOjE3NTkyNjE4MzZ9.1zOmu1PKwAHPNcb4QCYOt1bF9iytpU-DPxLNw-q9x0E
+
+### ========================
+
+# Get all users (User) - should be forbidden
+GET http://localhost:8000/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJTVVBFUkFETUlOIiwiaWF0IjoxNzU5MjU4MjM2LCJleHAiOjE3NTkyNjE4MzZ9.1zOmu1PKwAHPNcb4QCYOt1bF9iytpU-DPxLNw-q9x0E
+
+### ========================
+
+# Delete a user (SuperAdmin only)
+DELETE http://localhost:8000/users/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJTVVBFUkFETUlOIiwiaWF0IjoxNzU5MjU4MjM2LCJleHAiOjE3NTkyNjE4MzZ9.1zOmu1PKwAHPNcb4QCYOt1bF9iytpU-DPxLNw-q9x0E
+
+### ========================
+
+# Delete a user (Admin) - should be forbidden
+DELETE http://localhost:8000/users/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzU5MjU4NjI0LCJleHAiOjE3NTkyNjIyMjR9.JcAT-Tq1Vpx-1JBAXuJLfF-BPptitdcrENuWOAP5ypQ
+
+### ========================
+### Update User - Admin / SuperAdmin
+### ========================
+
+# Update User info by ID
+PUT http://localhost:8000/users/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJTVVBFUkFETUlOIiwiaWF0IjoxNzU5MjU5Njc4LCJleHAiOjE3NTkyNjMyNzh9.A-RckBnj-g1L5R5UA30LMVFvFBas7QZLolvsp2a-6nU
+Content-Type: application/json
+
+{
+  "name": "Nama Baru",
+  "email": "newemail@example.com",
+  "role": "USER"
+}
