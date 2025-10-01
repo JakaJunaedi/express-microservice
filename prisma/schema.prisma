@@ -18,14 +18,22 @@ enum Role {
   ADMIN
   USER
   SUPERADMIN
+  MODERATOR
 }
 
 model User {
   id        Int      @id @default(autoincrement())
   name      String
-  role      Role     @default(USER)
+  role      Role?
   email     String   @unique
   password  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model VerificationCode {
+  email     String   @id
+  code      String
+  expiresAt DateTime
+}
+

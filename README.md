@@ -79,10 +79,10 @@ Update `package.json`:
 
 ```bash
 # Production dependencies
-npm install express prisma @prisma/client bcryptjs jsonwebtoken dotenv cors
+npm install express prisma @prisma/client bcryptjs jsonwebtoken dotenv cors nodemailer
 
 # Development dependencies
-npm install -D typescript @types/express @types/node @types/bcryptjs @types/jsonwebtoken @types/cors ts-node-dev
+npm install -D typescript @types/express @types/node @types/bcryptjs @types/jsonwebtoken @types/cors ts-node-dev @types/nodemailer
 ```
 
 ### 4. Setup TypeScript
@@ -184,9 +184,20 @@ DATABASE_URL="postgresql://username:password@localhost:5432/express_microservice
 # JWT
 JWT_SECRET="your-super-secret-jwt-key-change-this-in-production"
 
+# Seeder
+EMAIL_SEEDER="superadmin@example.com"
+PASSWOrD_SEEDER="secretadmin"
+NAME_SEEDER="Super Admin"
+
 # Server
 PORT=3000
 NODE_ENV=development
+
+# Nodemailer
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=465
+EMAIL_USER="example@gmail.com"
+EMAIL_PASS="1234567890" // ini ada di pengaturan 2FA Kata Sandi Aplikasi
 ```
 
 ⚠️ **Penting:** Jangan commit file `.env` ke repository!
@@ -605,7 +616,7 @@ This project is [MIT](LICENSE) licensed.
 
 **Your Name**
 
-- GitHub: [@yourusername](https://github.com/JakaJunaedi)
+- GitHub: [@JakaJunaedi](https://github.com/JakaJunaedi)
 
 ## 🙏 Acknowledgments
 

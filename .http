@@ -3,14 +3,14 @@
 ### ========================
 
 # Register SuperAdmin
-POST http://localhost:8000/auth/register
+POST http://localhost:8000/api/auth/register
 Content-Type: application/json
 
 {
-  "name": "Super Admin",
-  "email": "superadmin@example.com",
+  "name": "testing",
+  "email": "testing@gmail.com",
   "password": "12345678",
-  "role": "SUPERADMIN"
+  "role": "USER"
 }
 
 ### ========================
@@ -18,44 +18,61 @@ Content-Type: application/json
 ### ========================
 
 # Login SuperAdmin
-POST http://localhost:8000/auth/login
+POST http://localhost:8000/api/auth/login
 Content-Type: application/json
 
 {
   "email": "superadmin@example.com",
-  "password": "supersecret"
+  "password": "123456"
+}
+
+### =======================
+### Get Profile pakai token
+### =======================
+GET http://localhost:8000/api/auth/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJNT0RFUkFUT1IiLCJpYXQiOjE3NTkzMDQwNjEsImV4cCI6MTc1OTMwNzY2MX0.EmDAEYcOUEJlFqQYMS-voyRr8QjCae1r-XiLOj1n-rg
+
+### Update Profile
+PUT http://localhost:8000/api/auth/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJTVVBFUkFETUlOIiwiaWF0IjoxNzU5MzAwNzA1LCJleHAiOjE3NTkzMDQzMDV9.GnDFRP8LyJSiAXiteoXrXbdvyJEupN3Hcy6apI1gR0E
+Content-Type: application/json
+
+{
+  "name": "Super Admin New",
+  "email": "superadmin@example.com",
+  "password": "123456"
 }
 
 ### ========================
-### Protected Routes Testing
+### Protected Routes
 ### ========================
 
 # Get all users (SuperAdmin)
-GET http://localhost:8000/users
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJTVVBFUkFETUlOIiwiaWF0IjoxNzU5MjYxNDk2LCJleHAiOjE3NTkyNjUwOTZ9.5rLVosfF3dIadOKnNF2jydUQdY5Z7k8ahdjvDQyTtMw
+GET http://localhost:8000/api/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsInJvbGUiOiJNT0RFUkFUT1IiLCJpYXQiOjE3NTkzMTEyOTksImV4cCI6MTc1OTMxNDg5OX0.4be3ZjZUpNefN1CQUYoyIUUHZR2Rh5BHOZ3mf-cLmpE
 
 ### ========================
 
 # Get all users (Admin)
-GET http://localhost:8000/users
+GET http://localhost:8000/api/users
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJTVVBFUkFETUlOIiwiaWF0IjoxNzU5MjU4MjM2LCJleHAiOjE3NTkyNjE4MzZ9.1zOmu1PKwAHPNcb4QCYOt1bF9iytpU-DPxLNw-q9x0E
 
 ### ========================
 
-# Get all users (User) - should be forbidden
-GET http://localhost:8000/users
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJTVVBFUkFETUlOIiwiaWF0IjoxNzU5MjU4MjM2LCJleHAiOjE3NTkyNjE4MzZ9.1zOmu1PKwAHPNcb4QCYOt1bF9iytpU-DPxLNw-q9x0E
+# Get users By Id (Super Admin) - should be forbidden
+GET http://localhost:8000/api/users/6
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJTVVBFUkFETUlOIiwiaWF0IjoxNzU5MzM1NjI2LCJleHAiOjE3NTkzMzkyMjZ9.u8Ug9o8fpLrFK_Ns9BMgs0__Fk3RTCsVOf6VlkUBLL4
 
 ### ========================
 
 # Delete a user (SuperAdmin only)
-DELETE http://localhost:8000/users/2
+DELETE http://localhost:8000/api/users/2
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJTVVBFUkFETUlOIiwiaWF0IjoxNzU5MjU4MjM2LCJleHAiOjE3NTkyNjE4MzZ9.1zOmu1PKwAHPNcb4QCYOt1bF9iytpU-DPxLNw-q9x0E
 
 ### ========================
 
 # Delete a user (Admin) - should be forbidden
-DELETE http://localhost:8000/users/1
+DELETE http://localhost:8000/api/users/1
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzU5MjU4NjI0LCJleHAiOjE3NTkyNjIyMjR9.JcAT-Tq1Vpx-1JBAXuJLfF-BPptitdcrENuWOAP5ypQ
 
 ### ========================

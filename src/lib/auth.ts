@@ -13,7 +13,7 @@ export const comparePassword = async (password: string, hash: string) => {
   return await bcrypt.compare(password, hash);
 };
 
-export const signJwt = (userId: number, role: Role) => {
+export const signJwt = (userId: number, role: Role | null) => {
   return jwt.sign({ userId, role }, JWT_SECRET, { expiresIn: '1h' });
 };
 
